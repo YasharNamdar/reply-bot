@@ -1,54 +1,37 @@
-"""
-Loads and manages the configuration from the YAML file.
-This makes it easy to update the bot's behavior without touching the code.
-"""
-
+import os
 import yaml
 from typing import List, Dict, Any
+from dotenv import load_dotenv
+
+# Load environment variables from .env file (if it exists)
+load_dotenv()
 
 
 def load_config(config_file: str = "config.yaml") -> Dict[str, Any]:
-    """
-    Load configuration from YAML file.
-    
-    Args:
-        config_file: Path to the YAML configuration file
-        
-    Returns:
-        Dictionary with bot configuration
-    """
+
     with open(config_file, "r") as f:
         config = yaml.safe_load(f)
+    
+    # Override bot_token from environment variable if it exists
+    # This allows secure deployment without hardcoding the token
+    bot_token_from_env = os.getenv("BOT_TOKEN")
+    if bot_token_from_env:
+        config["bot_token"] = bot_token_from_env
+    
     return config
 
 
 def get_users_to_monitor(config: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """
-    Get list of users the bot should monitor.
-    
-    Args:
-        config: The configuration dictionary
-        
-    Returns:
-        List of user configurations (only enabled ones)
-    """
+
     users = config.get("users", [])
     # Filter to only enabled users
     return [user for user in users if user.get("enabled", True)]
 
 
 def validate_config(config: Dict[str, Any]) -> bool:
-    """
-    Basic validation of the configuration.
-    
-    Args:
-        config: The configuration dictionary
-        
-    Returns:
-        True if valid, raises exception if not
-    """
-    if not config.get("bot_token") or config["bot_token"] == "YOUR_BOT_TOKEN_HERE":
-        raise ValueError("❌ bot_token not set! Please get it from BotFather on Telegram")
+
+    if not config.get("bot_token"):
+        raise ValueError("❌ BOT_TOKEN not set! Set it in .env file or environment variable")
     
     if not config.get("users"):
         raise ValueError("❌ No users configured!")
