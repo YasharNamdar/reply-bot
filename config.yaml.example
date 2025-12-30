@@ -1,0 +1,14 @@
+# Telegram Bot Configuration
+# Bot token is loaded from BOT_TOKEN environment variable (see .env.example)
+
+# List of users to reply to (their Telegram user IDs)
+# Find user ID: Forward a message from that user to @userinfobot
+users:
+  - user_id: 123456789
+    name: "Example User"
+    media_type: "photo"  # Types: photo, video, document, gif, sticker, video_note
+    media_file_id: "./example_image.jpg"  # File path or Telegram file ID
+    description: "Example description"
+    enabled: true
+    # Time interval in seconds - won't reply more than once per this duration
+    reply_interval: 10
