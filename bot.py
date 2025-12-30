@@ -39,14 +39,7 @@ for user in get_users_to_monitor(config):
 
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """
-    Handle incoming messages. This function is called whenever someone sends a message.
-    
-    Args:
-        update: Contains information about the message
-        context: Provides access to bot capabilities
-    """
-    
+
     message = update.message
     user_id = message.from_user.id
     username = message.from_user.username or "Unknown"
